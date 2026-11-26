@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASHI &amp; BEYOND | Register, Login &amp; Booking History</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page-body">
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">KASHI <i>&amp;</i> BEYOND</span>
+        <span class="brand-sub">TRAVELLER ACCOUNT &amp; BOOKINGS</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-outline-sm">← Back to Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div id="authAlertBox" class="auth-alert hidden"></div>
+
+    <!-- REGISTER VIEW -->
+    <section id="registerView" class="auth-card">
+      <div class="eyebrow">NEW TRAVELLER ACCOUNT</div>
+      <h1 class="auth-heading">Register Your Account</h1>
+      <p class="auth-sub">Register karke login karein aur apni saari trip bookings ek jagah dekhein.</p>
+
+      <form onsubmit="handleAuthRegister(event)">
+        <div class="auth-grid">
+          <div class="auth-full">
+            <select id="regCircuit" class="auth-ctrl" required>
+              <option value="">SELECT PREFERRED TRAIL / CIRCUIT</option>
+              <option value="Kashi–Ayodhya Darshan Trail">Kashi–Ayodhya Darshan Trail</option>
+              <option value="Varanasi–Prayagraj–Ayodhya Trail">Varanasi–Prayagraj–Ayodhya Trail</option>
+              <option value="Sasaram–Mundeshwari–Gaya Trail">Sasaram–Mundeshwari–Gaya Trail</option>
+              <option value="Complete 6-Stop Kashi-Magadh Odyssey">Complete 6-Stop Kashi-Magadh Odyssey</option>
+            </select>
+          </div>
+
+          <div>
+            <input id="regName" type="text" class="auth-ctrl" placeholder="TRAVELLER FULL NAME *" required />
+          </div>
+
+          <div>
+            <input id="regEmail" type="email" class="auth-ctrl" placeholder="TRAVELLER EMAIL ID *" required />
+          </div>
+
+          <div class="auth-full">
+            <div class="auth-phone-box">
+              <select id="regCode" class="auth-code">
+                <option value="+91">+91</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+971">+971</option>
+              </select>
+              <input id="regPhone" type="tel" class="auth-phone-input" placeholder="TRAVELLER MOBILE NO *" required />
+            </div>
+          </div>
+
+          <div>
+            <input id="regDob" type="text" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" class="auth-ctrl" placeholder="PREFERRED TRAVEL DATE / DOB" />
+          </div>
+
+          <div>
+            <input id="regCity" type="text" class="auth-ctrl" placeholder="YOUR CITY *" required />
+          </div>
+
+          <div>
+            <div class="auth-tag-box">
+              <select id="regDesk">
+                <option value="Kashi & Beyond India">Kashi &amp; Beyond India</option>
+                <option value="International USD Desk">International USD Desk</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <input id="regPassword" type="password" class="auth-ctrl" placeholder="CREATE PASSWORD *" minlength="4" required />
+          </div>
+        </div>
+
+        <p class="auth-consent">
+          By submitting this form, I agree to receive booking updates and itinerary details from Kashi &amp; Beyond.
+        </p>
+
+        <div class="auth-actions">
+          <button type="submit" class="auth-btn-red">REGISTER NOW</button>
+          <div class="auth-switch">
+            Already Registered ? Click to <button type="button" onclick="switchAuthView('login')">Login</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="auth-card hidden">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h1 class="auth-heading">Traveller Login</h1>
+      <p class="auth-sub">Apne registered Email ID ya Mobile Number aur Password se login karein.</p>
+
+      <form onsubmit="handleAuthLogin(event)">
+        <div class="auth-grid">
+          <div class="auth-full">
+            <input id="loginIdentifier" type="text" class="auth-ctrl" placeholder="ENTER EMAIL ID OR MOBILE NO *" required />
+          </div>
+          <div class="auth-full">
+            <input id="loginPassword" type="password" class="auth-ctrl" placeholder="ENTER PASSWORD *" required />
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" class="auth-btn-red">LOGIN NOW</button>
+          <div class="auth-switch">
+            New Traveller ? Click to <button type="button" onclick="switchAuthView('register')">Register</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- BOOKING HISTORY DASHBOARD -->
+    <section id="dashboardView" class="auth-card hidden">
+      <div class="dash-top">
+        <div>
+          <h1 id="dashUserTitle" class="auth-heading">Welcome, Traveller</h1>
+          <div id="dashUserSubtitle" class="auth-sub"></div>
+          <span class="dash-pill">✓ Logged In Traveller</span>
+        </div>
+        <div class="dash-btns">
+          <a href="index.html#planner-section" class="btn-emerald-sm">+ New Trip Booking</a>
+          <button type="button" class="btn-outline-sm" onclick="handleAuthLogout()">Logout</button>
+        </div>
+      </div>
+
+      <h2 class="dash-section-title">My Booking History</h2>
+      <div id="bookingHistoryContainer"></div>
+    </section>
+  </main>
+
+  <script src="java.js"></script>
+</body>
+</html>
